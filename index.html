@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secondary Math Teaching Toolkit | EDU563</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-light);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--dark);
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: linear-gradient(to bottom, black, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content .subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 16px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .hero-card h3 {
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+        
+        .hero-card p {
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+        
+        .hero-card .math-illustration {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        /* Overview Section */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .overview-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+        
+        .overview-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .overview-card h3 {
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .overview-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .overview-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .overview-card ul li {
+            padding: 8px 0;
+            color: var(--gray);
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .overview-card ul li::before {
+            content: '•';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* UDL Section */
+        .udl-principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 64px;
+        }
+        
+        .udl-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .udl-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .udl-card.engagement { border-top-color: var(--success); }
+        .udl-card.representation { border-top-color: var(--warning); }
+        .udl-card.action { border-top-color: var(--danger); }
+        
+        .udl-card h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .udl-card p {
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+        
+        .udl-strategies {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .udl-strategies h4 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .udl-strategies ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .udl-strategies ul li {
+            padding: 8px 0;
+            color: var(--gray);
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .udl-strategies ul li::before {
+            content: '→';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Generic Resource/Placeholder Cards */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Stacked Grid for varying content lengths */
+        .stacked-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--gray-light);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .resource-header {
+            background: var(--light);
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .resource-header h4 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .resource-header .category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .resource-body {
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .resource-body p {
+            color: var(--gray);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        
+        .resource-body ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 16px;
+        }
+        
+        .resource-body ul li {
+            padding: 4px 0;
+            color: var(--gray);
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .resource-body ul li::before {
+            content: '✓';
+            color: var(--success);
+            position: absolute;
+            left: 0;
+        }
+        
+        .resource-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .resource-footer .btn {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 64px 0 32px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-section ul li a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+        
+        .footer-bottom a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        /* Download Button */
+        .download-section {
+            background: var(--gradient);
+            padding: 64px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .download-section h2 {
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .download-section p {
+            margin-bottom: 32px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .download-btn {
+            background: white;
+            color: var(--primary);
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 24px;
+                box-shadow: var(--shadow);
+                gap: 16px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+                /* Video Modal */
+                .video-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            background: var(--dark);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .video-responsive {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-responsive iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .close-video-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 32px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-video-modal:hover {
+            color: var(--primary);
+        }
+
+        .video-modal-btn {
+            cursor: pointer;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">∑</div>
+                <span>Math Toolkit</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#materials">Materials</a></li>
+                <li><a href="#strategies">Strategies</a></li>
+                <li><a href="#assessment">Assessment</a></li>
+                <li><a href="#udl">UDL</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content animate-fade-in-up">
+                    <h1>Secondary Math Teaching Toolkit</h1>
+                    <div style="display: grid; gap: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--light); border-radius: 8px;">
+                            <div style="width: 40px; height: 40px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">HH</div>
+                            <div>
+                                <div style="font-weight: 600; color: var(--dark);">Henry Holloway</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--light); border-radius: 8px;">
+                            <div style="width: 40px; height: 40px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">MS</div>
+                            <div>
+                                <div style="font-weight: 600; color: var(--dark);">Megan Swarner</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--light); border-radius: 8px;">
+                            <div style="width: 40px; height: 40px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">RRJ</div>
+                            <div>
+                                <div style="font-weight: 600; color: var(--dark);">Rogelio Rincon-Johnson</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image animate-fade-in-up">
+                    <div class="hero-card">
+                        <h3>Toolkit Highlights</h3>
+                        <p>Designed for secondary mathematics educators (Grades 6-12)</p>
+                        <div class="math-illustration">
+                            f(x) = ax² + bx + c
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: var(--primary); font-weight: 600;">6+</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">Grade Levels</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: var(--primary); font-weight: 600;">20+</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">Resources</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: var(--primary); font-weight: 600;">UDL</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">Aligned</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: var(--primary); font-weight: 600;">Free</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">Access</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. Overview Section -->
+    <section id="overview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Overview</h2>
+                <p>Welcome to the Secondary Mathematics Teaching Toolkit. This resource is designed to support educators in creating inclusive, engaging, and effective mathematics learning experiences for students in grades 6-12.</p>
+            </div>
+            
+            <div class="overview-grid">
+                <!-- Introduction Card -->
+                <div class="overview-card">
+                    <h3><i class="fas fa-book-open"></i> Introduction</h3>
+                    <p>This toolkit serves as a comprehensive resource for secondary mathematics educators, providing practical strategies, materials, and technological tools to enhance teaching and learning. Developed as part of EDU563, this project synthesizes current research in mathematics education, Universal Design for Learning (UDL), and culturally responsive teaching.</p>
+                    <p>The toolkit is designed to be a living document, adaptable to various classroom contexts and student needs. It emphasizes evidence-based practices that promote conceptual understanding, procedural fluency, and mathematical reasoning for all learners.</p>
+                </div>
+                
+                <!-- Target Audience Card -->
+                <div class="overview-card">
+                    <h3><i class="fas fa-users"></i> Target Audience</h3>
+                    <p>This toolkit is specifically designed for:</p>
+                    <ul>
+                        <li><strong>Grade Levels:</strong> Secondary mathematics (Grades 6-12)</li>
+                        <li><strong>Subject Areas:</strong> Algebra, Geometry, Algebra II, Pre-Calculus, Calculus, Statistics</li>
+                        <li><strong>Educators:</strong> Pre-service and in-service mathematics teachers</li>
+                        <li><strong>Special Populations:</strong> Students with diverse learning needs, multilingual learners, gifted students</li>
+                    </ul>
+                    <p>While designed for secondary educators, many strategies and resources could be adapted for elementary or post-secondary contexts.</p>
+                </div>
+                
+                <!-- Purpose & Context Card -->
+                <div class="overview-card">
+                    <h3><i class="fas fa-bullseye"></i> Purpose & Context</h3>
+                    <p>The purpose of this toolkit is to provide mathematics educators with:</p>
+                    <ul>
+                        <li>Practical, research-based instructional strategies</li>
+                        <li>Diverse assessment methods that reveal student understanding</li>
+                        <li>Technology tools that enhance mathematical learning</li>
+                        <li>UDL and differentiation strategies for diverse learners</li>
+                        <li>Resources for culturally responsive mathematics teaching</li>
+                    </ul>
+                    <p>This toolkit addresses the need for comprehensive, accessible resources that support educators in implementing equitable mathematics instruction. It is grounded in the belief that all students can succeed in mathematics when provided with appropriate support, challenges, and learning opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Instructional Materials Section -->
+    <section id="materials" style="background: var(--light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Instructional Materials</h2>
+                <p>There are an abundance of online resources available to support your teaching and instruction in a secondary math classroom. Here is a list of recommended resources to aid in your instruction. For a more in depth description of some Education Technology Tools, <a href="#technology" style="color: var(--primary); font-weight: 600; text-decoration: underline;">see here</a>.</p>
+            </div>
+            
+            <div class="stacked-grid">
+                <!-- Teachers Pay Teachers -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Teachers Pay Teachers</h4>
+                        <span class="category">Marketplace</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>TPT is an online platform where teachers can share and sell their tools and resources that they create to support their students and their classrooms.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.teacherspayteachers.com/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                    </div>
+                </div>
+                
+                <!-- NCTM -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>National Council of Teachers of Mathematics</h4>
+                        <span class="category">Professional Resource</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>NCTM provides guidance and resources for the implementation of research-informed and high-quality teaching that supports the learning of each and every student in equitable environments. They have a plethora of resources from problems of the week to video lessons to teacher resources.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.nctm.org/classroomresources/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                    </div>
+                </div>
+
+                <!-- Khan Academy -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Khan Academy</h4>
+                        <span class="category">Supplementary Tool</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Khan Academy is a free, non-profit online learning platform offering instructional videos, practice exercises, and personalized learning dashboards. It is a great supplementary tool to aid in instruction and could be utilized for instructional purposes for a substitute.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.khanacademy.org/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                    </div>
+                </div>
+
+                <!-- OSPI -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>OSPI</h4>
+                        <span class="category">State Resources</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>The Washington Office of Superintendent of Public Instruction has a list of resources for instructional strategies, resources tools and supports, resources for English learners, and more.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://ospi.k12.wa.us/student-success/resources-subject-area/mathematics/educator-resources" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                    </div>
+                </div>
+
+                <!-- DeltaMath -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>DeltaMath</h4>
+                        <span class="category">Practice & Assessment</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>DeltaMath is a free online learning platform featuring randomized math problems, instant feedback, and step-by-step solutions for middle and high school students. Teachers can create custom homework problems and tests and see real time student data to inform their instructional decisions.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.deltamath.com/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Teaching Strategies Section -->
+    <section id="strategies">
+        <div class="container">
+            <div class="section-header">
+                <h2>Teaching Strategies</h2>
+                <p>Identification and elaboration of teaching strategies specifically tailored to secondary mathematics.</p>
+            </div>
+            
+            <div class="stacked-grid">
+                <!-- Strategy 1 -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Spacing and Retrieval</h4>
+                        <span class="category">Retention Strategy</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Proper memorization of mathematical processes are important within mathematics. An effective method to have students better retain information is through the practices of spacing and retrieval. Spacing is the process of having students continuously practice a topic but having the distance in time between these practices become larger. Upon learning a mathematic process, practice it again the next day, then again a few days later, and again many more days later. This repetition helps further cement the mathematical processes within students' minds. With this spaced practice, students will also become better at retrieving the information they need to complete the mathematical process. Though, having students practice it on their own time would also greatly improve their ability to pull and use the knowledge they have built up.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.mathematicshub.edu.au/plan-teach-and-assess/teaching/teaching-strategies/spaced-interleaved-and-retrieval-practice/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Resource Link</a>
+                    </div>
+                </div>
+                
+                <!-- Strategy 2 -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>White board practice</h4>
+                        <span class="category">Engagement</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>White board practice is a helpful way to learn mathematics. Through white boards, students can work with their peers, work by themselves, or follow along with the class. With mathematics, it is especially helpful for students, since students can work through problems and be able to correct issues they make quickly. Additionally, white boards are more exciting to use, making for greater engagement from students. With white boards, practicing mathematics can happen in a multitude of ways, they can complete problems given, they can answer questions, they can write down thoughts, so many different ways to use white boards.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://improveworkspace.com/whiteboards-for-teaching-math-and-science/#google_vignette" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Resource Link</a>
+                    </div>
+                </div>
+
+                <!-- Strategy 3 -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Gamification</h4>
+                        <span class="category">Student Motivation</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>One way to encourage engagement from students is to present learning as a game. Mathematics is a topic that tends to get push back from students, so trying to make it as engaging as possible is one way to better communicate it to students. Through gamification, the act of learning becomes more fun and engaging. There are many ways to gamify mathematics, and in the resource we have listed, it describes several different ways to turn mathematics into a game. Through playing these games, students would not only be more willing to engage with mathematics, but they would also be able to connect with their peers more, creating a more cohesive classroom.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.idtech.com/blog/ways-to-make-math-more-fun-engaging" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Resource Link</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Assessment Strategies Section -->
+    <section id="assessment" style="background: var(--light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Assessment Strategies</h2>
+                <p>Presentation of diverse formative assessment methods appropriate for secondary mathematics.</p>
+            </div>
+            
+            <div class="stacked-grid">
+                <!-- Assessment 1 -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Warmups</h4>
+                        <span class="category">Formative Assessment</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Warmups are a small but helpful way to assess student knowledge. The link listed shows 8 different warmups to try with students. Some are shorter activities, taking up to 5 minutes of time. While others are longer activities, taking up much more time depending on what knowledge is wished to be gone over or practiced. Warmups can prepare students for what is to be learned today, to practice what they learned the day prior, or to just practice mathematics. Using warmups as an assessment is a quick and easy way to measure student understanding on the topic that the warmup is based around. As it quickly shows whether a student grasps the concept or not.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.mathgiraffe.com/blog/8-ways-to-use-math-warm-ups-a-collection-of-ideas-resources" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Resource Link</a>
+                    </div>
+                </div>
+                
+                <!-- Assessment 2 -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Exit tickets</h4>
+                        <span class="category">Formative Assessment</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Exit tickets in math are a short, helpful assessment to measure student understanding and see how comfortable they are with a concept. Exit tickets can be as simple as asking whether a student is understanding a topic, or as long as having them solve a problem. Exit tickets are also a great way to ensure that students are busy until the end of class, as it gives them a short but important activity to do before leaving class for the day.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://maliarivera.com/how-to-use-exit-tickets-high-school-math/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Resource Link</a>
+                    </div>
+                </div>
+
+                <!-- Assessment 3 -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Effective Feedback</h4>
+                        <span class="category">Growth & Reflection</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>A part of any effective assessment is proper feedback, especially within mathematics. Feedback can be given out in multiple ways, be it through providing feedback directly to the student on their quiz, sending them an email, or just discussing the assessment with the whole class. Feedback is especially important within mathematics, as feedback functions as a way to clear up misunderstandings, or help students understand what mistake they made. With mathematics, there are so many areas within a problem to make a mistake, ensuring that students recognize where that mistake was made, and why it is considered a mistake is important for proper growth among students.</p>
+                    </div>
+                    <div class="resource-footer">
+                        <a href="https://www.teaching.unsw.edu.au/assessment-feedback" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Resource Link</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. UDL & Differentiation Section -->
+    <section id="udl">
+        <div class="container">
+            <div class="section-header">
+                <h2>UDL & Differentiation Strategies</h2>
+                <p>Specific strategies grounded in Universal Design for Learning and differentiation for diverse mathematics learners.</p>
+            </div>
+            
+            <div class="udl-principles">
+                <!-- Engagement Card -->
+                <div class="udl-card engagement">
+                    <h3><i class="fas fa-heart"></i> Multiple Means of Engagement</h3>
+                    <p>Strategies to optimize learner motivation, interest, and sustained effort in mathematics learning.</p>
+                    
+                    <div class="udl-strategies">
+                        <h4>Recruiting Interest</h4>
+                        <ul>
+                            <li>Provide mathematical problems that connect to students' lives and cultures</li>
+                            <li>Offer choices in topics, contexts, or methods for exploration</li>
+                            <li>Use authentic, real-world mathematical tasks and projects</li>
+                            <li>Incorporate mathematical games and puzzles</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="udl-strategies">
+                        <h4>Sustaining Effort & Persistence</h4>
+                        <ul>
+                            <li>Provide clear mathematical goals and objectives</li>
+                            <li>Use collaborative mathematical problem-solving</li>
+                            <li>Offer varied levels of challenge and support</li>
+                            <li>Provide opportunities for mathematical communication and reasoning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="udl-strategies">
+                        <h4>Self-Regulation</h4>
+                        <ul>
+                            <li>Teach mathematical metacognitive strategies</li>
+                            <li>Provide opportunities for self-assessment and reflection</li>
+                            <li>Develop mathematical identity and agency</li>
+                            <li>Encourage mathematical risk-taking and productive struggle</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Representation Card -->
+                <div class="udl-card representation">
+                    <h3><i class="fas fa-eye"></i> Multiple Means of Representation</h3>
+                    <p>Strategies to present mathematical concepts and information in diverse ways.</p>
+                    
+                    <div class="udl-strategies">
+                        <h4>Perception</h4>
+                        <ul>
+                            <li>Provide mathematical information in multiple formats (text, symbols, diagrams, manipulatives)</li>
+                            <li>Offer auditory and visual alternatives for mathematical content</li>
+                            <li>Use mathematical software that allows customization of display</li>
+                            <li>Provide mathematical vocabulary support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="udl-strategies">
+                        <h4>Language & Symbols</h4>
+                        <ul>
+                            <li>Clarify mathematical notation and symbols</li>
+                            <li>Provide mathematical glossaries and reference materials</li>
+                            <li>Use mathematical representations (graphs, tables, diagrams)</li>
+                            <li>Connect mathematical symbols to concepts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="udl-strategies">
+                        <h4>Comprehension</h4>
+                        <ul>
+                            <li>Use mathematical modeling and multiple representations</li>
+                            <li>Provide mathematical examples and non-examples</li>
+                            <li>Use visualizations and interactive tools</li>
+                            <li>Connect mathematical concepts across topics</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Action & Expression Card -->
+                <div class="udl-card action">
+                    <h3><i class="fas fa-hand-paper"></i> Multiple Means of Action & Expression</h3>
+                    <p>Strategies to differentiate how learners demonstrate mathematical understanding.</p>
+                    
+                    <div class="udl-strategies">
+                        <h4>Physical Action</h4>
+                        <ul>
+                            <li>Provide mathematical tools and manipulatives</li>
+                            <li>Offer mathematical software and technology</li>
+                            <li>Use mathematical drawing and construction tools</li>
+                            <li>Provide mathematical templates and organizers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="udl-strategies">
+                        <h4>Expression & Communication</h4>
+                        <ul>
+                            <li>Allow multiple ways to demonstrate mathematical understanding</li>
+                            <li>Use mathematical writing and speaking opportunities</li>
+                            <li>Provide mathematical modeling and problem-solving</li>
+                            <li>Use mathematical presentations and explanations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="udl-strategies">
+                        <h4>Executive Function</h4>
+                        <ul>
+                            <li>Provide mathematical goal-setting and planning support</li>
+                            <li>Use mathematical information management tools</li>
+                            <li>Provide mathematical progress monitoring</li>
+                            <li>Teach mathematical self-monitoring strategies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Differentiation Strategies -->
+            <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 24px; color: var(--primary);"><i class="fas fa-users-cog"></i> Differentiation Strategies for Diverse Learners</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                    <!-- Students with Disabilities -->
+                    <div style="padding: 24px; background: var(--light); border-radius: 12px;">
+                        <h4 style="color: var(--dark); margin-bottom: 16px;"><i class="fas fa-universal-access"></i> Students with Disabilities</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Conceptual Understanding:</strong> Use concrete manipulatives and visual representations</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Procedural Fluency:</strong> Provide step-by-step worked examples and practice</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Problem Solving:</strong> Offer graphic organizers and problem-solving frameworks</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Assessment:</strong> Allow alternative response formats and extended time</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Technology:</strong> Use mathematical software with accessibility features</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Multilingual Learners -->
+                    <div style="padding: 24px; background: var(--light); border-radius: 12px;">
+                        <h4 style="color: var(--dark); margin-bottom: 16px;"><i class="fas fa-language"></i> Multilingual Learners</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Language Support:</strong> Provide mathematical vocabulary lists with translations</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Visual Aids:</strong> Use diagrams, charts, and manipulatives</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Sentence Frames:</strong> Provide mathematical communication starters</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Cultural Connections:</strong> Include mathematical contributions from diverse cultures</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Grouping:</strong> Use heterogeneous and homogeneous language groups</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Gifted Students -->
+                    <div style="padding: 24px; background: var(--light); border-radius: 12px;">
+                        <h4 style="color: var(--dark); margin-bottom: 16px;"><i class="fas fa-star"></i> Gifted & Talented Students</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Depth:</strong> Explore mathematical concepts in greater depth</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Complexity:</strong> Use more complex mathematical problems and contexts</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Pace:</strong> Allow acceleration through mathematical content</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Creativity:</strong> Encourage mathematical creativity and exploration</li>
+                            <li style="padding: 8px 0; color: var(--gray);"><strong>Independence:</strong> Provide opportunities for independent mathematical research</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Technology Tools Section -->
+    <section id="technology" style="background: var(--light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Educational Technology Tools</h2>
+                <p>Clear, concise descriptions of technology tools for enhancing mathematics learning experiences, including concrete examples of effective classroom integration.</p>
+            </div>
+            
+            <div class="stacked-grid">
+                <!-- Blooket -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Blooket</h4>
+                        <div>
+                            <span class="category">Gamified Learning</span>
+                            <span class="category" style="background: var(--secondary); margin-left: 8px;">Formative Assessment</span>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <p>Blooket is a gamified, web-based learning platform that allows teachers to create or discover question sets and host them in interactive, game-based modes. For teachers, it serves as a formative assessment and review tool, while for students, it provides an engaging, competitive, and interactive way to practice concepts.</p>
+                        
+                        <p><strong>Classroom Integration:</strong> Compared to a traditional instructional approach, such as handing out a printed Geometry review worksheet, Blooket enhances the learning experience by providing immediate feedback. If a student misidentifies a supplementary angle, the game immediately corrects them, allowing for real-time self-correction rather than waiting for a teacher to grade the paper later. The free version is highly robust. Students do not need to log in or have email accounts to play; they simply enter a game PIN or scan a QR code on their devices, which is highly beneficial for student privacy and equitable access.</p>
+                        
+                        <p><strong>UDL & Culturally Responsive Teaching:</strong> Blooket’s development is rooted in the principles of gamification and game-based learning, which educational research shows can significantly increase student motivation and information retention. Grounding Blooket in the principles of Universal Design for Learning, it provides multiple means of engagement by offering various game modes; teachers can select fast-paced competitive modes or self-paced modes like "Classic" to accommodate different learner preferences and anxiety levels. Regarding culturally responsive teaching, Blooket allows teachers to custom-build questions that incorporate students' identities, cultures, and lived experiences. For example, a Geometry teacher can use word problems that reference local community architecture or culturally significant geometric patterns.</p>
+                        
+                        <p><strong>Generative AI Integration:</strong> Generative AI tools like ChatGPT or Gemini can significantly impact the use of Blooket. A teacher can leverage AI to instantly generate Geometry word problems formatted for Blooket, or to brainstorm culturally diverse contexts for math questions. However, the ethical considerations include the risk of AI hallucinating incorrect math formulas, the environmental cost of AI, and the ethical dilemma of teachers over-relying on AI rather than crafting their own pedagogically sound questions.</p>
+                    </div>
+                    <div class="resource-footer" style="flex-wrap: wrap; gap: 12px;">
+                        <a href="https://www.blooket.com/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                        <!-- Replace YOUR_VIDEO_ID with your actual YouTube video ID -->
+                        <button class="btn btn-secondary video-modal-btn" data-video-id="YOUR_VIDEO_ID"><i class="fab fa-youtube"></i> Watch Tutorial</button>
+                    </div>
+                </div>
+                
+                <!-- GeoGebra -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>GeoGebra</h4>
+                        <div>
+                            <span class="category">Dynamic Math</span>
+                            <span class="category" style="background: var(--secondary); margin-left: 8px;">Interactive</span>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <p>Geogebra is an online website that is a “dynamic mathematics software for all levels of education”. (GeoGebra, 2025) The website has two main aspects, their calculator and their resources. Their calculator section is applicable to geometry, algebra, spreadsheets, graphing, statistics, and calculus. Their resources offer over 1 million classroom resources created by both their staff and their general online community. They offer the ability to host a GeoGebra Classroom where student progress can be monitored as well as the ability to use their resources for free and without any logins.</p>
+                        <p>A teacher may choose to use this online resource as simply a calculator for themself or their students use, to assign activities to extend their student learning, or to generate graphs for their own assignments or tests. What led me to investigate this application is my desire to learn more about the platform and the different uses as my mentor teacher utilizes this online resource more than any other in her geometry and algebra classrooms at the high school level. GeoGebra can enhance the learning experience of the students by offering interactive activities that allow the student to approach the mathematical content beyond a set of rules to learn, or formulas to memorize, but to truly understand and visualize the concepts. This can support culturally responsive teaching by supporting Universal Design for Learning practices by offering different ways of teaching and learning for students. GeoGebra is an international website that offers nearly 40 languages you can choose from to view the platform in providing support to many different diverse learners.</p>
+                    </div>
+                    <div class="resource-footer" style="flex-wrap: wrap; gap: 12px;">
+                        <a href="https://www.geogebra.org/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                        <button class="btn btn-secondary video-modal-btn" data-video-id="ccmyu8KRAYg"><i class="fab fa-youtube"></i> Watch Tutorial</button>
+                    </div>
+                </div>
+
+                <!-- Wayground (Rogelio's Tool) -->
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <h4>Wayground (formerly Quizizz)</h4>
+                        <div>
+                            <span class="category">Gamified Learning</span>
+                            <span class="category" style="background: var(--secondary); margin-left: 8px;">Data & Analytics</span>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <p>Wayground is an online web browser gamified learning platform. This website allows teachers to find or create assignments for students to then engage with. Students can engage with these assignments through quiz style questions, which can be done individually, or as a class. Where the website differs from others is through its gamification of these assignments. There are several different games that can be played, and within all of these games are tools that are helpful to teachers. For every student, it provides personalized data for each question the student answers. The app is not only engaging to students but also provides helpful information to teachers.</p>
+                        
+                        <p>Wayground is unique in that a classroom can be imported into the website, meaning that students who have signed up will have individualized settings and statistics. These settings are especially helpful for students who need additional assistance, as the settings are tools such as a dictionary, automatic translation, additional time on questions, hints that the teacher writes, screen reading, calculators, and so many more. With these settings being set for individual students, it allows for students to be able to get additional assistance without having to go through additional hoops. Setting it up once when the classroom is created is all that is needed, and the settings will persist for the rest of the year.</p>
+                        
+                        <p>Teachers benefit from using this website through the data that is given from student participation. Each answer that a student gives is remembered and returned to the teacher with information such as how long it took them to complete the question, how many times did they alt-tab, did they get the question right, how many questions did they get wrong, what areas they struggled the most with, and more. This information can then be used to provide feedback on areas of improvement. As it directly highlights what questions students are struggling with, and what questions students are showing confidence in. Through Waygrounds gamified assignments, it further encourages engagement through incentivizing students by competitiveness. With there being a scoreboard, it provides students with a want to do better on the assignment so they can be on the podium, though the scoreboard can be disabled. Waygrounds has more than one style of assignment, with some of the assignment being continuous questions over a set period of time, or a set number of questions with a set amount of try on each. Getting a question incorrect will notify the student of the correct answer, and teachers can choose to write more down as feedback if they choose too. Wayground provides students with an immediate response on the questions they submit, which assists students in recognizing if they are understanding mathematical processes.</p>
+                    </div>
+                    <div class="resource-footer" style="flex-wrap: wrap; gap: 12px;">
+                        <a href="https://quizizz.com/" target="_blank" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Visit Website</a>
+                    </div>
+                </div>            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download-section">
+        <div class="container">
+            <h2>Download the Toolkit</h2>
+            <p>Access all our templates, checklists, and editable documents in one convenient place. Designed for easy integration into your teaching practice.</p>
+            <a href="#" class="download-btn">
+                <i class="fas fa-cloud-download-alt"></i> Download All Resources
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>Secondary Math Teaching Toolkit | EDU563. Proudly hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Video Popup Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <span class="close-video-modal">&times;</span>
+            <div class="video-responsive">
+                <iframe id="modalVideoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sticky Navigation
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Video Modal Functionality
+        const videoModal = document.getElementById('videoModal');
+        const modalVideoFrame = document.getElementById('modalVideoFrame');
+        const closeBtn = document.querySelector('.close-video-modal');
+        const videoButtons = document.querySelectorAll('.video-modal-btn');
+
+        videoButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const videoId = btn.getAttribute('data-video-id');
+                // Standard YouTube embed URL with autoplay enabled
+                modalVideoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+                videoModal.classList.add('active');
+            });
+        });
+
+        // Function to close modal and stop video
+        const closeModal = () => {
+            videoModal.classList.remove('active');
+            modalVideoFrame.src = ''; // Clear src to stop playback
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+
+        // Close if clicking outside the video
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeModal();
+            }
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
